@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Solutions Pro | Web, Design & Marketing Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --text: #333;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav ul li {
+            position: relative;
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            width: 220px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            z-index: 100;
+        }
+        
+        nav ul li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu li {
+            margin: 0;
+            padding: 10px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-menu li a {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(63, 55, 201, 0.9)), url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .hero-btns .btn {
+            padding: 15px 30px;
+        }
+        
+        .hero-btns .btn-outline {
+            border-color: white;
+            color: white;
+        }
+        
+        .hero-btns .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .service-link i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Service Pages */
+        .service-page {
+            padding: 100px 0 50px;
+        }
+        
+        .service-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .service-header h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .service-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .service-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .service-details.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .service-details.reverse .service-image {
+            order: 2;
+        }
+        
+        .service-details.reverse .service-content {
+            order: 1;
+        }
+        
+        .service-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            margin-bottom: 30px;
+        }
+        
+        .service-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .service-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .sub-services {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .sub-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .sub-service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .sub-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub-service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .sub-service-card h3 i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .sub-service-card p {
+            color: var(--gray);
+        }
+        
+        /* Other Sections (About, Portfolio, Testimonials, Contact) */
+        .about {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .portfolio {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            margin: 5px;
+            background: transparent;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: rgba(67, 97, 238, 0.9);
+            color: white;
+            transition: bottom 0.3s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            bottom: 0;
+        }
+        
+        .portfolio-overlay h3 {
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-overlay a {
+            display: inline-block;
+            margin-top: 10px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(63, 55, 201, 0.9)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonials .section-title h2,
+        .testimonials .section-title p {
+            color: white;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px;
+            display: none;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+        }
+        
+        .testimonial-content {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid white;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .slider-controls {
+            margin-top: 30px;
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        .contact {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: var(--gray);
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-col p {
+            color: #adb5bd;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .footer-newsletter input::placeholder {
+            color: #adb5bd;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .service-details,
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-details.reverse .service-image,
+            .service-details.reverse .service-content {
+                order: initial;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                padding: 30px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+                margin-top: 10px;
+            }
+            
+            nav ul li:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 80%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">Digital<span>Solutions</span></a>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li>
+                            <a href="#services">Services <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#web-development">Web Development</a></li>
+                                <li><a href="#graphic-design">Graphic Design</a></li>
+                                <li><a href="#seo">SEO Optimization</a></li>
+                                <li><a href="#digital-marketing">Digital Marketing</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transform Your Digital Presence</h1>
+                <p>We provide comprehensive digital solutions including web development, graphic design, SEO optimization, and digital marketing services to help your business thrive online.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn">Our Services</a>
+                    <a href="#contact" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of digital services to help your business grow and succeed in the online world.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom websites and web applications tailored to your business needs with the latest technologies.</p>
+                    <a href="#web-development" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Stunning visual designs for your brand including logos, brochures, banners, and more.</p>
+                    <a href="#graphic-design" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Optimization</h3>
+                    <p>Improve your website's visibility and ranking on search engines to attract more customers.</p>
+                    <a href="#seo" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                    <p>Comprehensive digital marketing strategies including social media and Facebook ads.</p>
+                    <a href="#digital-marketing" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Service Page -->
+    <section class="service-page" id="web-development">
+        <div class="container">
+            <div class="service-header">
+                <h1>Web Development Services</h1>
+                <p>We create custom, responsive websites and web applications that help your business stand out and achieve its goals.</p>
+            </div>
+            
+            <div class="service-details">
+                <div class="service-content">
+                    <h2>Custom Website Development</h2>
+                    <p>Our team of expert developers creates websites that are not only visually appealing but also highly functional and optimized for performance. We use the latest technologies to ensure your website meets modern standards.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Responsive design for all devices</li>
+                        <li><i class="fas fa-check"></i> Custom CMS development</li>
+                        <li><i class="fas fa-check"></i> E-commerce solutions</li>
+                        <li><i class="fas fa-check"></i> SEO-friendly structure</li>
+                        <li><i class="fas fa-check"></i> Fast loading times</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Get a Free Quote</a>
+                </div>
+                
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Web Development">
+                </div>
+            </div>
+            
+            <div class="service-details reverse">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Web Application">
+                </div>
+                
+                <div class="service-content">
+                    <h2>Web Application Development</h2>
+                    <p>We build powerful web applications that streamline your business processes, improve efficiency, and provide better experiences for your customers.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Custom web applications</li>
+                        <li><i class="fas fa-check"></i> API development and integration</li>
+                        <li><i class="fas fa-check"></i> Database management</li>
+                        <li><i class="fas fa-check"></i> User authentication systems</li>
+                        <li><i class="fas fa-check"></i> Real-time features</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Start Your Project</a>
+                </div>
+            </div>
+            
+            <div class="sub-services">
+                <div class="section-title">
+                    <h2>Our Web Development Sub-Services</h2>
+                    <p>We offer specialized web development services to meet all your digital needs.</p>
+                </div>
+                
+                <div class="sub-services-grid">
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-laptop-code"></i> Frontend Development</h3>
+                        <p>Beautiful, interactive user interfaces built with HTML5, CSS3, JavaScript, and modern frameworks like React, Vue, and Angular.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-server"></i> Backend Development</h3>
+                        <p>Robust server-side applications using Node.js, Python, PHP, Ruby on Rails, and other powerful technologies.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-shopping-cart"></i> E-Commerce Development</h3>
+                        <p>Custom online stores with WooCommerce, Shopify, Magento, or custom solutions tailored to your business.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-mobile-alt"></i> Responsive Design</h3>
+                        <p>Websites that look and function perfectly on all devices from desktop to mobile.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-tachometer-alt"></i> Website Maintenance</h3>
+                        <p>Ongoing support, updates, and maintenance to keep your website running smoothly.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-plug"></i> API Integration</h3>
+                        <p>Seamless integration with third-party services and APIs to extend your website's functionality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graphic Design Service Page -->
+    <section class="service-page" id="graphic-design">
+        <div class="container">
+            <div class="service-header">
+                <h1>Graphic Design Services</h1>
+                <p>We create visually stunning designs that communicate your brand's message and captivate your audience.</p>
+            </div>
+            
+            <div class="service-details">
+                <div class="service-content">
+                    <h2>Brand Identity Design</h2>
+                    <p>Your brand identity is more than just a logo. We create comprehensive visual identities that represent your business values and resonate with your target audience.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Logo design</li>
+                        <li><i class="fas fa-check"></i> Color palette development</li>
+                        <li><i class="fas fa-check"></i> Typography selection</li>
+                        <li><i class="fas fa-check"></i> Brand style guides</li>
+                        <li><i class="fas fa-check"></i> Business card design</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Get a Free Quote</a>
+                </div>
+                
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Brand Identity Design">
+                </div>
+            </div>
+            
+            <div class="service-details reverse">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Marketing Materials">
+                </div>
+                
+                <div class="service-content">
+                    <h2>Marketing Materials</h2>
+                    <p>From business cards to billboards, we design print and digital marketing materials that get your business noticed.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Brochures and flyers</li>
+                        <li><i class="fas fa-check"></i> Business cards</li>
+                        <li><i class="fas fa-check"></i> Social media graphics</li>
+                        <li><i class="fas fa-check"></i> Banner ads</li>
+                        <li><i class="fas fa-check"></i> Email templates</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Start Your Project</a>
+                </div>
+            </div>
+            
+            <div class="sub-services">
+                <div class="section-title">
+                    <h2>Our Graphic Design Sub-Services</h2>
+                    <p>Comprehensive design solutions for all your visual communication needs.</p>
+                </div>
+                
+                <div class="sub-services-grid">
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-pencil-ruler"></i> Logo Design</h3>
+                        <p>Unique, memorable logos that capture your brand's essence and make a lasting impression.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-book-open"></i> Print Design</h3>
+                        <p>Brochures, business cards, letterheads, and other print materials with professional quality.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-ad"></i> Advertising Design</h3>
+                        <p>Eye-catching designs for digital and print advertisements that drive conversions.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-t-shirt"></i> Merchandise Design</h3>
+                        <p>Custom designs for t-shirts, mugs, bags, and other promotional products.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-icons"></i> Icon & Illustration</h3>
+                        <p>Custom icons, illustrations, and infographics to enhance your visual content.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-photo-video"></i> Social Media Graphics</h3>
+                        <p>Engaging visuals for your social media profiles and posts that increase engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO Service Page -->
+    <section class="service-page" id="seo">
+        <div class="container">
+            <div class="service-header">
+                <h1>SEO Optimization Services</h1>
+                <p>Improve your website's visibility in search engines and attract more qualified traffic to grow your business.</p>
+            </div>
+            
+            <div class="service-details">
+                <div class="service-content">
+                    <h2>Search Engine Optimization</h2>
+                    <p>Our comprehensive SEO services help your website rank higher in search results, driving more organic traffic and increasing your online visibility.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Keyword research and analysis</li>
+                        <li><i class="fas fa-check"></i> On-page optimization</li>
+                        <li><i class="fas fa-check"></i> Technical SEO audits</li>
+                        <li><i class="fas fa-check"></i> Content strategy</li>
+                        <li><i class="fas fa-check"></i> Local SEO optimization</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Get a Free Quote</a>
+                </div>
+                
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="SEO Services">
+                </div>
+            </div>
+            
+            <div class="service-details reverse">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="SEO Analytics">
+                </div>
+                
+                <div class="service-content">
+                    <h2>SEO Analytics & Reporting</h2>
+                    <p>We provide detailed analytics and regular reports to track your SEO performance and make data-driven decisions.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Performance tracking</li>
+                        <li><i class="fas fa-check"></i> Competitor analysis</li>
+                        <li><i class="fas fa-check"></i> Rank tracking</li>
+                        <li><i class="fas fa-check"></i> Traffic analysis</li>
+                        <li><i class="fas fa-check"></i> Conversion optimization</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Start Your Project</a>
+                </div>
+            </div>
+            
+            <div class="sub-services">
+                <div class="section-title">
+                    <h2>Our SEO Sub-Services</h2>
+                    <p>Comprehensive SEO solutions tailored to your business goals.</p>
+                </div>
+                
+                <div class="sub-services-grid">
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-key"></i> Keyword Research</h3>
+                        <p>Identify the most valuable keywords for your business to target in your content strategy.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-file-alt"></i> On-Page SEO</h3>
+                        <p>Optimize your website's content, structure, and HTML elements for better search visibility.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-link"></i> Off-Page SEO</h3>
+                        <p>Build high-quality backlinks and improve your website's authority and reputation.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Local SEO</h3>
+                        <p>Optimize your online presence to attract more customers from your local area.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-tools"></i> Technical SEO</h3>
+                        <p>Improve your website's technical infrastructure for better crawling and indexing.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-chart-line"></i> SEO Audits</h3>
+                        <p>Comprehensive analysis of your website's SEO performance with actionable recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Marketing Service Page -->
+    <section class="service-page" id="digital-marketing">
+        <div class="container">
+            <div class="service-header">
+                <h1>Digital Marketing Services</h1>
+                <p>Comprehensive digital marketing strategies to grow your online presence, generate leads, and increase sales.</p>
+            </div>
+            
+            <div class="service-details">
+                <div class="service-content">
+                    <h2>Social Media Marketing</h2>
+                    <p>We create and manage effective social media campaigns that increase brand awareness, engagement, and conversions across all major platforms.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Social media strategy</li>
+                        <li><i class="fas fa-check"></i> Content creation</li>
+                        <li><i class="fas fa-check"></i> Community management</li>
+                        <li><i class="fas fa-check"></i> Paid advertising</li>
+                        <li><i class="fas fa-check"></i> Performance analytics</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Get a Free Quote</a>
+                </div>
+                
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Social Media Marketing">
+                </div>
+            </div>
+            
+            <div class="service-details reverse">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Facebook Ads">
+                </div>
+                
+                <div class="service-content">
+                    <h2>Facebook & Instagram Ads</h2>
+                    <p>Targeted advertising campaigns on Facebook and Instagram that reach your ideal customers and drive measurable results.</p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Audience research</li>
+                        <li><i class="fas fa-check"></i> Ad creative development</li>
+                        <li><i class="fas fa-check"></i> Campaign management</li>
+                        <li><i class="fas fa-check"></i> A/B testing</li>
+                        <li><i class="fas fa-check"></i> Conversion tracking</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Start Your Project</a>
+                </div>
+            </div>
+            
+            <div class="sub-services">
+                <div class="section-title">
+                    <h2>Our Digital Marketing Sub-Services</h2>
+                    <p>End-to-end digital marketing solutions for businesses of all sizes.</p>
+                </div>
+                
+                <div class="sub-services-grid">
+                    <div class="sub-service-card">
+                        <h3><i class="fab fa-facebook"></i> Facebook Marketing</h3>
+                        <p>Comprehensive Facebook marketing strategies including organic growth and paid advertising.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fab fa-instagram"></i> Instagram Marketing</h3>
+                        <p>Grow your Instagram presence with engaging content and targeted advertising campaigns.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fab fa-google"></i> Google Ads</h3>
+                        <p>Pay-per-click advertising on Google's search and display networks to drive targeted traffic.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-envelope"></i> Email Marketing</h3>
+                        <p>Effective email campaigns that nurture leads and drive customer retention.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-video"></i> Video Marketing</h3>
+                        <p>Engaging video content for social media, websites, and advertising campaigns.</p>
+                    </div>
+                    
+                    <div class="sub-service-card">
+                        <h3><i class="fas fa-chart-pie"></i> Analytics & Reporting</h3>
+                        <p>Detailed performance tracking and reporting to measure ROI and optimize campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Learn more about our company and what makes us different from other digital agencies.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our Team">
+                </div>
+                
+                <div class="about-text">
+                    <h2>We Help Businesses Grow Online</h2>
+                    <p>Digital Solutions Pro is a full-service digital agency specializing in web development, graphic design, SEO, and digital marketing. Our team of experts is dedicated to helping businesses of all sizes establish and grow their online presence.</p>
+                    <p>With years of experience in the digital industry, we understand what it takes to create effective online strategies that deliver real results. We take a data-driven approach to all our services, ensuring that every decision we make is backed by research and analytics.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>250+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>98%</h3>
+                            <p>Client Satisfaction</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Team Members</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Portfolio</h2>
+                <p>Explore some of our recent work and see the quality we deliver to our clients.</p>
+            </div>
+            
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="design">Graphic Design</button>
+                <button class="filter-btn" data-filter="marketing">Digital Marketing</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Web Project 1">
+                    <div class="portfolio-overlay">
+                        <h3>E-Commerce Website</h3>
+                        <p>Custom online store with advanced product filtering and checkout process.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="design">
+                    <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Design Project 1">
+                    <div class="portfolio-overlay">
+                        <h3>Brand Identity</h3>
+                        <p>Complete brand identity package including logo, colors, and typography.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Marketing Project 1">
+                    <div class="portfolio-overlay">
+                        <h3>Facebook Ad Campaign</h3>
+                        <p>Targeted advertising campaign that increased conversions by 300%.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Web Project 2">
+                    <div class="portfolio-overlay">
+                        <h3>Corporate Website</h3>
+                        <p>Modern corporate website with CMS integration for easy content updates.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="design">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Design Project 2">
+                    <div class="portfolio-overlay">
+                        <h3>Marketing Materials</h3>
+                        <p>Complete set of print and digital marketing materials for a startup.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Marketing Project 2">
+                    <div class="portfolio-overlay">
+                        <h3>SEO Campaign</h3>
+                        <p>Comprehensive SEO strategy that improved organic traffic by 450%.</p>
+                        <a href="#">View Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Hear from some of our satisfied clients about their experience working with us.</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-content">
+                        <p>"Digital Solutions Pro transformed our online presence completely. Their web development team created a stunning website that perfectly represents our brand, and their SEO services have significantly increased our organic traffic. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, Johnson & Co.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <p>"The graphic design work from Digital Solutions Pro exceeded all our expectations. They captured our brand identity perfectly and delivered a complete set of marketing materials that have helped us stand out in a competitive market."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Marketing Director, TechSolutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <p>"Their Facebook ad campaigns have been game-changing for our business. Digital Solutions Pro took the time to understand our target audience and created ads that have significantly increased our conversions and ROI."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez">
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Founder, Bella Boutique</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <div class="slider-dots">
+                        <div class="dot active" data-slide="0"></div>
+                        <div class="dot" data-slide="1"></div>
+                        <div class="dot" data-slide="2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>Ready to start your project or have questions about our services? Contact us today!</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's Talk About Your Project</h3>
+                    <p>We're here to help you navigate the digital landscape and create solutions that drive real results for your business.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-text">
+                                <h4>Our Location</h4>
+                                <p>123 Business Ave, Suite 456<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-text">
+                                <h4>Email Us</h4>
+                                <a href="mailto:info@digitalsolutionspro.com">info@digitalsolutionspro.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="contact-text">
+                                <h4>Call Us</h4>
+                                <a href="tel:+11234567890">+1 (123) 456-7890</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (123) 456-7890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" required>
+                                <option value="">Select a service</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="graphic-design">Graphic Design</option>
+                                <option value="seo">SEO Optimization</option>
+                                <option value="digital-marketing">Digital Marketing</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>DigitalSolutions</h3>
+                    <p>We help businesses establish and grow their online presence through comprehensive digital solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#web-development">Web Development</a></li>
+                        <li><a href="#graphic-design">Graphic Design</a></li>
+                        <li><a href="#seo">SEO Optimization</a></li>
+                        <li><a href="#digital-marketing">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and digital marketing tips.</p>
+                    <div class="footer-newsletter">
+                        <input type="email" placeholder="Your Email Address">
+                        <button class="btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 DigitalSolutions. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = nav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Testimonial Slider
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        
+        function showSlide(n) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + testimonialSlides.length) % testimonialSlides.length;
+            testimonialSlides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+        
+        // Auto slide change
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.querySelector('header').style.background = 'rgba(255, 255, 255, 0.98)';
+                document.querySelector('header').style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                document.querySelector('header').style.background = 'white';
+                document.querySelector('header').style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
